@@ -1,0 +1,24 @@
+# SearXNG 커스텀 설정
+# use_default_settings: true 를 지정하면 SearXNG의 기본 설정을 상속받고,
+# 아래에 정의된 항목만 오버라이드합니다.
+#
+# ※ Open WebUI 연동 필수 조건:
+#    search.formats 에 반드시 "json" 이 포함되어야 합니다.
+#    이 설정이 없으면 Open WebUI의 웹 검색 기능이 전혀 동작하지 않습니다.
+
+use_default_settings: true
+
+server:
+  # 로컬 전용 서버이므로 요청 횟수 제한을 비활성화합니다.
+  # 프로덕션 환경이나 공개 서버에서는 true 로 변경하세요.
+  limiter: false
+
+  # 검색 결과 내 이미지를 SearXNG를 통해 프록시합니다.
+  # Open WebUI에서 이미지 미리보기가 가능해집니다.
+  image_proxy: true
+
+search:
+  # Open WebUI 연동을 위한 JSON 포맷 활성화 — 절대 제거하지 마세요.
+  formats:
+    - html
+    - json
